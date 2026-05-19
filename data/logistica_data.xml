@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <record id="prod_radio_kenwood" model="product.template">
+            <field name="name">Kenwood</field>
+            <field name="standard_price">18000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-RAD-001</field>
+        </record>
+
+        <record id="prod_radio_motorola" model="product.template">
+            <field name="name">Motorola</field>
+            <field name="standard_price">48000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-RAD-002</field>
+        </record>
+
+        <record id="prod_chaleco_anticorte" model="product.template">
+            <field name="name">Chaleco Anticorte</field>
+            <field name="standard_price">59990</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EPP-001</field>
+        </record>
+        
+        <record id="prod_chaleco_anticorte_tactico" model="product.template">
+            <field name="name">Chaleco Anticorte Táctico</field>
+            <field name="standard_price">69990</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EPP-002</field>
+        </record>
+
+        <record id="prod_chaleco_antibala" model="product.template">
+            <field name="name">Chaleco Antibala</field>
+            <field name="standard_price">400000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EPP-003</field>
+        </record>
+
+        <record id="prod_funda_anticorte" model="product.template">
+            <field name="name">Funda Anticorte</field>
+            <field name="standard_price">17000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-FUN-001</field>
+        </record>
+
+        <record id="prod_funda_anticorte_tactico" model="product.template">
+            <field name="name">Funda Anticorte Táctico</field>
+            <field name="standard_price">20000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-FUN-002</field>
+        </record>
+
+        <record id="prod_funda_antibala" model="product.template">
+            <field name="name">Funda Antibala</field>
+            <field name="standard_price">50000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-FUN-003</field>
+        </record>
+        
+        <record id="prod_manos_libres" model="product.template">
+            <field name="name">Manos Libres Kenwood</field>
+            <field name="standard_price">7500</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-ACC-001</field>
+        </record>
+
+        <record id="prod_examen_basico" model="product.template">
+            <field name="name">Batería Básica</field>
+            <field name="standard_price">50000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EXA-001</field>
+        </record>
+
+        <record id="prod_celular_a06" model="product.template">
+            <field name="name">Samsung Galaxy A06</field>
+            <field name="standard_price">180000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-CEL-001</field>
+        </record>
+
+        <record id="prod_plan_celular" model="product.template">
+            <field name="name">Plan Celular</field>
+            <field name="standard_price">7000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-PLAN-001</field>
+        </record>
+ 
+        <record id="prod_notebook_hp" model="product.template">
+            <field name="name">Notebook HP</field>
+            <field name="standard_price">400000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-NOT-001</field>
+        </record>
+
+        <record id="prod_rondas_guarnic" model="product.template">
+            <field name="name">Guarnic</field>
+            <field name="standard_price">10000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-RON-001</field>
+        </record>
+
+        <record id="prod_boton_temprana" model="product.template">
+            <field name="name">Botón de Alerta Temprana</field>
+            <field name="standard_price">12000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-BOT-001</field>
+        </record>
+
+        <record id="prod_acceso_porteria" model="product.template">
+            <field name="name">Portería</field>
+            <field name="standard_price">32000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-ACCES-001</field>
+        </record>
+
+        <record id="prod_hervidor_std" model="product.template">
+            <field name="name">Estándar</field>
+            <field name="standard_price">30000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-HER-001</field>
+        </record>
+
+        <record id="prod_frigobar_maigas" model="product.template">
+            <field name="name">Maigas</field>
+            <field name="standard_price">180000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-FRI-001</field>
+        </record>
+
+        <record id="prod_micro_midea" model="product.template">
+            <field name="name">Midea</field>
+            <field name="standard_price">70000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-MIC-001</field>
+        </record>
+
+        <record id="prod_bodycam_vd" model="product.template">
+            <field name="name">V&amp;D</field>
+            <field name="standard_price">150000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-CAM-001</field>
+        </record>
+
+        <record id="prod_art_escritorio" model="product.template">
+            <field name="name">Artículos de Escritorio</field>
+            <field name="standard_price">10000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-ART-001</field>
+        </record>
+
+
+        <record id="prod_casco_seguridad" model="product.template">
+            <field name="name">Casco de Seguridad</field>
+            <field name="standard_price">15000</field> <field name="type">consu</field>
+            <field name="default_code">LOG-OTR-001</field>
+        </record>
+
+        <record id="prod_zapatos_seguridad" model="product.template">
+            <field name="name">Zapatos de Seguridad</field>
+            <field name="standard_price">25000</field> <field name="type">consu</field>
+            <field name="default_code">LOG-OTR-002</field>
+        </record>
+
+        <record id="prod_chaleco_reflectante" model="product.template">
+            <field name="name">Chaleco Reflectante</field>
+            <field name="standard_price">5000</field> <field name="type">consu</field>
+            <field name="default_code">LOG-OTR-003</field>
+        </record>
+
+
+        <record id="prod_extra_camioneta" model="product.template">
+            <field name="name">Arriendo Camioneta (Mensual)</field>
+            <field name="standard_price">850000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EXT-001</field>
+        </record>
+
+        <record id="prod_extra_bano_quimico" model="product.template">
+            <field name="name">Arriendo Baño Químico</field>
+            <field name="standard_price">65000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EXT-002</field>
+        </record>
+
+        <record id="prod_extra_caseta" model="product.template">
+            <field name="name">Arriendo Caseta de Guardia</field>
+            <field name="standard_price">150000</field>
+            <field name="type">consu</field>
+            <field name="default_code">LOG-EXT-003</field>
+        </record>
+
+    </data>
+</odoo>

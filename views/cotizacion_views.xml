@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LISTA -->
+    <record id="view_liderman_cotizacion_list" model="ir.ui.view">
+        <field name="name">liderman.cotizacion.list</field>
+        <field name="model">liderman.cotizacion</field>
+        <field name="arch" type="xml">
+            <list string="Cotizaciones" js_class="liderman_cotizacion_list">
+                <field name="numero_cotizacion" string="N Cotizacion" width="120px"/>
+                <field name="fecha_emision" string="Fecha" widget="date" width="100px"/>
+                <field name="lead_id" string="Oportunidad" width="260px"/>
+                <field name="count_lineas" string="Servicios" width="100px"/>
+                <field name="facturacion_neta_total" string="Fact. Neta Mensual" sum="Total" width="160px"/>
+                <field name="costo_real_total" string="Costo Real" width="130px"/>
+                <field name="margen" string="Margen %" width="110px"/>
+                <field name="state" string="Estado" widget="badge" width="160px"
+                       decoration-muted="state == 'borrador'"
+                       decoration-info="state == 'enviada'"
+                       decoration-primary="state == 'aprobada'"
+                       decoration-warning="state == 'enviada_cliente'"
+                       decoration-success="state == 'cliente_acepto'"
+                       decoration-danger="state in ('rechazada', 'cliente_rechazo')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORMULARIO -->
+    <record id="view_liderman_cotizacion_form" model="ir.ui.view">
+        <field name="name">liderman.cotizacion.form</field>
+        <field name="model">liderman.cotizacion</field>
+        <field name="arch" type="xml">
+            <form string="Cotizacion de Servicios de Seguridad" create="false">
+                <header>
+                    <button name="action_crear_sale_order" type="object"
+                            string="Crear Orden de Venta"
+                            class="btn-primary"
+                            invisible="state not in ('aprobada', 'cliente_acepto')"
+                            confirm="Se creara una Orden de Venta en Ventas a partir de esta cotizacion. Continuar?"/>
+                    <button name="action_reenviar_a_aprobacion" type="object"
+                            string="🔄 Reenviar a Aprobación"
+                            class="oe_highlight"
+                            invisible="state != 'enviada'"/>
+                    <button name="action_enviar_al_cliente" type="object"
+                            string="📧 Enviar al Cliente"
+                            class="oe_highlight"
+                            invisible="state != 'aprobada'"/>
+                    <button name="action_reenviar_al_cliente" type="object"
+                            string="🔄 Reenviar al Cliente"
+                            class="oe_highlight"
+                            invisible="state != 'enviada_cliente'"/>
+                    <button name="action_enviar_planilla" type="object"
+                            string="📋 Enviar Planilla de Inicio"
+                            class="oe_highlight"
+                            invisible="state != 'cliente_acepto' or pdf_planilla_count != 0"/>
+                    <button name="action_duplicar_y_editar" type="object"
+                            string="🔄 Duplicar"
+                            class="btn-secondary"
+                            title="Crear una copia editable de esta cotizacion"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="borrador,enviada,aprobada,cliente_acepto"/>
+                </header>
+                <sheet>
+                    <field name="is_editable" invisible="1"/>
+                    <field name="pdf_propuesta_count" invisible="1"/>
+                    <field name="pdf_planilla_count" invisible="1"/>
+                    <field name="visita_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_cotizador_web" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o"
+                                string="Editar Cotización"
+                                invisible="not is_editable"/>
+                        <button name="action_open_cotizador_web" type="object"
+                                class="oe_stat_button" icon="fa-eye"
+                                string="Ver Cotización"
+                                invisible="is_editable"/>
+                        <button name="action_ver_visita_tecnica" type="object"
+                                class="oe_stat_button" icon="fa-map-marker"
+                                string="Visita Técnica"
+                                title="Ver la visita técnica en terreno asociada"
+                                invisible="not visita_id"/>
+                        <button name="action_ver_pdf_propuesta" type="object"
+                                class="oe_stat_button" icon="fa-file-pdf-o"
+                                string="PDF Propuesta"
+                                title="Ver PDF de la propuesta enviada al cliente"
+                                invisible="pdf_propuesta_count == 0"/>
+                        <button name="action_ver_pdf_planilla" type="object"
+                                class="oe_stat_button" icon="fa-clipboard"
+                                string="PDF Planilla"
+                                title="Ver PDF de la planilla de inicio de servicios"
+                                invisible="pdf_planilla_count == 0"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="numero_cotizacion" string="Numero de Cotizacion"/>
+                        <h1>
+                            <field name="numero_cotizacion" readonly="1" placeholder="LID-0001"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Informacion del Cliente">
+                            <field name="partner_id" string="Empresa Cliente"/>
+                            <field name="contacto_id" string="Contacto Comercial"/>
+                        </group>
+                        <group string="Control">
+                            <field name="fecha_emision" string="Fecha de Emision" readonly="1"/>
+                            <field name="sale_order_id" string="Orden de Venta Generada" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Resumen Financiero" name="financiero">
+                            <group>
+                                <group string="Totales Mensuales">
+                                    <field name="facturacion_neta_total"
+                                           string="Facturacion Neta Total (mensual)"/>
+                                    <field name="costo_real_total"
+                                           string="Costo Real Total (mensual)"/>
+                                    <field name="margen"
+                                           string="Margen sobre Facturacion (%)"/>
+                                    <field name="rentabilidad_real"
+                                           string="Rentabilidad Real (%)"/>
+                                    <field name="count_lineas"
+                                           string="Numero de Instalaciones"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Líneas de Servicio (Detalle)" name="lineas">
+                            <field name="linea_ids" readonly="1">
+                                <list string="Instalaciones Cotizadas">
+                                    <field name="nombre_instalacion" string="Instalación"/>
+                                    <field name="puesto_id" string="Tipo de Puesto"/>
+                                    <field name="pauta_id" string="Turno"/>
+                                    <field name="dotacion" string="Dotación"/>
+                                    <field name="horario_sugerido" string="Horario"/>
+                                    <field name="facturacion_neta" string="Facturación Neta" sum="Total"/>
+                                    <field name="costo_real" string="Costo Real" sum="Total"/>
+                                </list>
+
+                                <form string="Detalle de la Instalación">
+                                    <sheet>
+                                        <div class="oe_title">
+                                            <label for="nombre_instalacion" string="Nombre de la Instalación"/>
+                                            <h1><field name="nombre_instalacion"/></h1>
+                                        </div>
+                                        <group>
+                                            <group string="Datos Operativos">
+                                                <field name="puesto_id" string="Puesto"/>
+                                                <field name="pauta_id" string="Turno"/>
+                                                <field name="dotacion" string="Total Personas"/>
+                                            </group>
+                                            <group string="Horarios y Horas">
+                                                <field name="horario_sugerido" string="Rango Horario"/>
+                                                <field name="horas_cant" string="Horas del Turno"/>
+                                                <field name="total_horas_mes" string="Total Hrs Mensuales"/>
+                                                <field name="vhh" string="Valor Hora Hombre (VHH)"/>
+                                            </group>
+                                        </group>
+
+                                        <notebook>
+                                            <page string="Remuneraciones (RRHH)">
+                                                <field name="remuneracion_ids" readonly="1">
+                                                    <list>
+                                                        <field name="sueldo_base" string="Sueldo Base"/>
+                                                        <field name="factor_carga" string="Factor"/>
+                                                        <field name="liquido" string="Sueldo Líquido"/>
+                                                        <field name="costo_remuneracion" string="Costo Remuneración"/>
+                                                        <field name="costo_total" string="Costo Total RRHH"/>
+                                                    </list>
+                                                </field>
+                                            </page>
+
+                                            <page string="Logística e Insumos">
+                                                <field name="logistica_ids" readonly="1">
+                                                    <list>
+                                                        <field name="nombre_item" string="Ítem"/>
+                                                        <field name="cantidad" string="Cant."/>
+                                                        <field name="meses" string="Meses"/>
+                                                        <field name="precio" string="Precio Unitario"/>
+                                                        <field name="subtotal_mensual" string="Costo Mensual" sum="Total Logística"/>
+                                                    </list>
+                                                </field>
+                                            </page>
+
+                                            <page string="Alimentación, Transporte y Extras">
+                                                <field name="extra_ids" readonly="1">
+                                                    <list>
+                                                        <field name="nombre_item" string="Descripción"/>
+                                                        <field name="cantidad" string="Cant."/>
+                                                        <field name="meses" string="Meses"/>
+                                                        <field name="precio" string="Precio Base"/>
+                                                        <field name="subtotal_mensual" string="Costo Mensual" sum="Total Extras"/>
+                                                    </list>
+                                                </field>
+                                            </page>
+
+                                            <page string="Parámetros Financieros">
+                                                <field name="financiero_ids" readonly="1">
+                                                    <list>
+                                                        <field name="pct_margen" string="% Margen"/>
+                                                        <field name="monto_multas" string="Monto Multas"/>
+                                                        <field name="monto_gasto_financiero" string="Gasto Financiero"/>
+                                                        <field name="costo_base_total" string="Costo Base"/>
+                                                        <field name="facturacion_final_neta" string="Facturación Final"/>
+                                                    </list>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Notas Internas" name="notas">
+                            <field name="notas" nolabel="1"
+                                   placeholder="Notas internas, motivo de rechazo, observaciones..."/>
+                        </page>
+
+                        <page string="Datos Inicio de Servicios" name="formulario"
+                              invisible="not formulario_inicio">
+                            <p>Datos enviados por el cliente al aceptar la propuesta:</p>
+                            <field name="formulario_inicio" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTIONS -->
+    <record id="action_liderman_cotizacion" model="ir.actions.act_window">
+        <field name="name">Cotizaciones de Seguridad</field>
+        <field name="res_model">liderman.cotizacion</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay cotizaciones registradas aun.
+            </p>
+            <p>
+                Las cotizaciones se crean desde una oportunidad del CRM:
+                abre la oportunidad y usa el smart button <strong>Cotizaciones</strong>.
+            </p>
+        </field>
+    </record>
+
+
+    <record id="action_server_duplicar_cotizacion" model="ir.actions.server">
+        <field name="name">Duplicar Cotizacion</field>
+        <field name="model_id" search="[('model', '=', 'liderman.cotizacion')]"/>
+        <field name="binding_model_id" search="[('model', '=', 'liderman.cotizacion')]"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+if records and len(records) == 1:
+    action = records.action_duplicar_y_editar()
+elif records and len(records) > 1:
+    raise Warning("Selecciona solo una cotizacion para duplicar.")
+        </field>
+    </record>
+
+    <!-- Client action: cotizador embebido dentro de Odoo (header + breadcrumb) -->
+    <record id="action_abrir_cotizador_web" model="ir.actions.client">
+        <field name="name">Nueva Cotizacion Web</field>
+        <field name="tag">liderman_cotizador_iframe</field>
+        <field name="params" eval="{'url': '/cotizador'}"/>
+    </record>
+
+</odoo>

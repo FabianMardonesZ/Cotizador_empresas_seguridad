@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="visita_tecnica_form_cotizaciones_liderman" model="ir.ui.view">
+        <field name="name">visita.tecnica.form.cotizaciones.liderman</field>
+        <field name="model">visita.tecnica</field>
+        <field name="inherit_id" ref="visita_tecnica.view_visita_tecnica_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <field name="cotizacion_count" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_ver_cotizaciones" type="object"
+                        string="📄 Ver Cotizaciones"
+                        class="btn-secondary"
+                        invisible="cotizacion_count == 0"
+                        title="Ver las cotizaciones generadas a partir de esta visita"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

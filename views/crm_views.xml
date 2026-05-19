@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_form_liderman" model="ir.ui.view">
+        <field name="name">crm.lead.form.liderman.cotizador</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>
+        <field name="arch" type="xml">
+
+
+            <xpath expr="//button[@name='action_view_sale_quotation']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="title">Cotizaciones de venta (reemplazado por Liderman)</attribute>
+            </xpath>
+
+
+            <xpath expr="//button[@name='action_view_sale_quotation']" position="after">
+                <button name="action_ver_cotizaciones" type="object"
+                        class="oe_stat_button" icon="fa-pencil-square-o"
+                        invisible="type == 'lead'">
+                    <field name="liderman_cotizacion_count"
+                           widget="statinfo"
+                           string="Cotizaciones"/>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

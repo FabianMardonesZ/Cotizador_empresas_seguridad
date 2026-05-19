@@ -1,0 +1,26 @@
+// Cotizador embebido como client action en el backend de Odoo.
+// El layout es: [ControlPanel arriba] + [iframe del cotizador abajo].
+
+.o_action_manager > .o_liderman_cotizador_action,
+.o_action_manager .o_liderman_cotizador_action {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--o-view-background-color, #ffffff);
+}
+
+// ControlPanel: altura natural, no se estira
+.o_liderman_cotizador_action > .o_control_panel {
+    flex: 0 0 auto;
+}
+
+// Iframe: ocupa todo el resto del espacio
+.o_liderman_cotizador_iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    display: block;
+}

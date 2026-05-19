@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_servicio_seguridad" model="product.template">
+            <field name="name">Servicio de Seguridad Liderman</field>
+            <field name="type">service</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+            <field name="invoice_policy">order</field>
+            <field name="description_sale">Servicio de vigilancia y seguridad generado desde el Cotizador Liderman.</field>
+        </record>
+
+
+        <record id="param_mapbox_key" model="ir.config_parameter">
+            <field name="key">liderman_cotizador.mapbox_key</field>
+            <field name="value"></field>
+        </record>
+    </data>
+</odoo>

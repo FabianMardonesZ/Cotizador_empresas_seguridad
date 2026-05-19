@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_liderman_puesto_user,liderman.puesto user,model_liderman_puesto,base.group_user,1,0,0,0
+access_liderman_puesto_manager,liderman.puesto manager,model_liderman_puesto,base.group_system,1,1,1,1
+access_liderman_pauta_turno_user,liderman.pauta.turno user,model_liderman_pauta_turno,base.group_user,1,0,0,0
+access_liderman_pauta_turno_manager,liderman.pauta.turno manager,model_liderman_pauta_turno,base.group_system,1,1,1,1
+access_liderman_cotizacion_user,liderman.cotizacion user,model_liderman_cotizacion,base.group_user,1,1,1,0
+access_liderman_cotizacion_manager,liderman.cotizacion manager,model_liderman_cotizacion,base.group_system,1,1,1,1
+access_liderman_cotizacion_linea_user,liderman.cotizacion.linea user,model_liderman_cotizacion_linea,base.group_user,1,1,1,1
+access_liderman_cotizacion_remuneracion_user,liderman.cotizacion.remuneracion user,model_liderman_cotizacion_remuneracion,base.group_user,1,1,1,1
+access_liderman_cotizacion_logistica_user,liderman.cotizacion.logistica user,model_liderman_cotizacion_logistica,base.group_user,1,1,1,1
+access_liderman_cotizacion_extra_user,liderman.cotizacion.extra user,model_liderman_cotizacion_extra,base.group_user,1,1,1,1
+access_liderman_cotizacion_financiero_user,liderman.cotizacion.financiero user,model_liderman_cotizacion_financiero,base.group_user,1,1,1,1

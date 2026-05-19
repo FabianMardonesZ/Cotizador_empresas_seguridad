@@ -1,0 +1,648 @@
+/* 
+   ESTILOS GENERALES DEL DASHBOARD*/
+.dashboard-container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 30px auto 30px;
+    /* Despega el contenido del header fijo */
+}
+
+.dashboard-title {
+    margin-bottom: 5px;
+    color: #0f172a;
+}
+
+.dashboard-subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Navegación */
+.nav-dashboard {
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-weight: bold;
+    font-size: 20px;
+    color: #1e40af;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #64748b;
+}
+
+.nav-link.active {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.btn-nueva-cotizacion {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Tarjetas de Métricas */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.metric-title {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.metric-value.blue {
+    color: #2563eb;
+}
+
+.metric-value.green {
+    color: #16a34a;
+}
+
+/* TABLA DE DATOS */
+.table-container {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Esquinas redondeadas en el encabezado */
+th:first-child {
+    border-top-left-radius: 10px;
+}
+
+th:last-child {
+    border-top-right-radius: 10px;
+}
+
+th {
+    background: #f8fafc;
+    padding: 15px 20px;
+    font-size: 13px;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+    padding: 15px 20px;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.cliente-bold {
+    font-weight: bold;
+}
+
+.venta-final {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Badges de Estado (Modo Claro) */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-borrador {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.badge-aprobada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-enviada {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-rechazada {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Menú de Acciones (3 puntos) */
+.action-cell {
+    position: relative;
+    text-align: right;
+}
+
+.btn-dots {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 10px;
+    color: #64748b;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 40px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    z-index: 100;
+    text-align: left;
+    overflow: hidden;
+}
+
+.dropdown-menu.active {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    color: #334155;
+}
+
+.dropdown-item:hover {
+    background: #f8fafc;
+}
+
+.dropdown-item.danger {
+    color: #ef4444;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* MODALES (ESTRUCTURA GENERAL) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.modal-sm {
+    max-width: 400px;
+}
+
+.btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+/* NUEVOS ESTILOS DEL MODAL (DISEÑO FINAL) */
+.modal-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-exportar {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+}
+
+/* Toggles (Visualizar / Editar) */
+.modal-toggles {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.toggle-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.toggle-btn.active {
+    background: white;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Caja de Cliente */
+.cliente-info-box {
+    background: #f0f9ff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.cliente-label {
+    font-size: 11px;
+    color: #38bdf8;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-title {
+    margin: 5px 0 0 0;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.modal-date {
+    margin: 5px 0 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Subtítulos y Filas */
+.section-subtitle {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    margin-top: 25px;
+    letter-spacing: 0.5px;
+}
+
+.text-light {
+    color: #64748b;
+}
+
+.finanzas-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #334155;
+}
+
+.finanzas-row.bold-row {
+    font-weight: bold;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.finanzas-row strong {
+    font-weight: bold;
+}
+
+/* Líneas de servicio */
+.linea-resumen-dark {
+    background: #0f172a;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.monto-destacado {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+/* Facturación y Correos */
+.caja-facturacion {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.facturacion-label {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.facturacion-monto {
+    margin: 5px 0 0 0;
+    font-size: 28px;
+}
+
+.facturacion-margen {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.label-correo {
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.input-correo {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 15px 0;
+    box-sizing: border-box;
+}
+
+.btn-enviar-correo {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/*🌙 MODO OSCURO PARA EL DASHBOARD 🌙 */
+
+body.dark-mode .dashboard-title {
+    color: #ffffff;
+}
+
+body.dark-mode .dashboard-subtitle {
+    color: #a3a3a3;
+}
+
+/* Tarjetas de Métricas */
+body.dark-mode .metric-card {
+    background-color: #242424;
+    border-color: #383838;
+    box-shadow: none;
+}
+
+body.dark-mode .metric-value {
+    color: #ffffff;
+}
+
+body.dark-mode .metric-title {
+    color: #a3a3a3;
+}
+
+body.dark-mode .metric-value.blue {
+    color: #38bdf8;
+}
+
+body.dark-mode .metric-value.green {
+    color: #4ade80;
+}
+
+/* Tabla */
+body.dark-mode .table-container {
+    background-color: #242424;
+    border-color: #383838;
+}
+
+body.dark-mode th {
+    background-color: #1a1a1a;
+    color: #a3a3a3;
+    border-bottom-color: #383838;
+}
+
+body.dark-mode td {
+    color: #e5e5e5;
+    border-bottom-color: #383838;
+}
+
+body.dark-mode .btn-dots {
+    color: #a3a3a3;
+}
+
+body.dark-mode .venta-final {
+    color: #38bdf8;
+}
+
+/* Menú Desplegable */
+body.dark-mode .dropdown-menu {
+    background-color: #242424;
+    border-color: #383838;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .dropdown-item {
+    color: #e5e5e5;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background-color: #383838;
+    color: #ffffff;
+}
+
+body.dark-mode .dropdown-item.danger {
+    border-top-color: #383838;
+    color: #f87171;
+}
+
+/* Badges en Modo Oscuro */
+body.dark-mode .badge-borrador {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #a3a3a3;
+}
+
+body.dark-mode .badge-aprobada {
+    background-color: rgba(74, 222, 128, 0.15);
+    color: #4ade80;
+}
+
+body.dark-mode .badge-enviada {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+body.dark-mode .badge-rechazada {
+    background-color: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+}
+
+/* MODAL EN MODO OSCURO*/
+body.dark-mode .modal-content {
+    background-color: #242424;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .btn-exportar {
+    background: #1a1a1a;
+    border-color: #383838;
+    color: #e5e5e5;
+}
+
+body.dark-mode .btn-close {
+    color: #a3a3a3;
+}
+
+/* Toggles */
+body.dark-mode .modal-toggles {
+    background: #1a1a1a;
+    border-color: #383838;
+}
+
+body.dark-mode .toggle-btn {
+    color: #a3a3a3;
+}
+
+body.dark-mode .toggle-btn.active {
+    background: #242424;
+    color: #ffffff;
+}
+
+/* Cliente Info */
+body.dark-mode .cliente-info-box {
+    background: #1a1a1a;
+    border: 1px solid #383838;
+}
+
+body.dark-mode .cliente-label {
+    color: #64748b;
+}
+
+body.dark-mode .modal-title,
+body.dark-mode .modal-title-dark {
+    color: #ffffff;
+}
+
+body.dark-mode .modal-date,
+body.dark-mode .modal-desc {
+    color: #a3a3a3;
+}
+
+/* Subtítulos y Filas Financieras */
+body.dark-mode .section-subtitle {
+    color: #64748b;
+}
+
+body.dark-mode .text-light {
+    color: #a3a3a3;
+}
+
+body.dark-mode .finanzas-row {
+    border-bottom-color: #383838;
+    color: #e5e5e5;
+}
+
+body.dark-mode .finanzas-row.bold-row {
+    color: #ffffff;
+    border-bottom-color: #64748b;
+}
+
+body.dark-mode .finanzas-row strong {
+    color: #ffffff;
+}
+
+body.dark-mode .linea-resumen-dark {
+    background-color: #1a1a1a;
+    border: 1px solid #383838;
+}
+
+/* Modal Correo */
+body.dark-mode .label-correo {
+    color: #a3a3a3;
+}
+
+body.dark-mode .input-correo {
+    background-color: #1a1a1a;
+    border-color: #383838;
+    color: #ffffff;
+}
+
+body.dark-mode .input-correo:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}

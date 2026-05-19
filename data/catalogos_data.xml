@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="puesto_guardia" model="liderman.puesto">
+            <field name="name">Guardia de Seguridad</field>
+        </record>
+
+        <record id="puesto_patrullero" model="liderman.puesto">
+            <field name="name">Patrullero Táctico</field>
+        </record>
+        
+        <record id="puesto_supervisor" model="liderman.puesto">
+            <field name="name">Supervisor de Seguridad</field>
+        </record>
+        
+        <record id="puesto_anfitrion" model="liderman.puesto">
+            <field name="name">Guardia Anfitrión</field>
+        </record>
+        
+        <record id="puesto_tactico" model="liderman.puesto">
+            <field name="name">Guardia Táctico</field>
+        </record>
+        
+        <record id="puesto_administrativo" model="liderman.puesto">
+            <field name="name">Guardia Administrativo</field>
+        </record>
+
+        <record id="puesto_admin" model="liderman.puesto">
+            <field name="name">Administrador de Contratos</field>
+        </record>
+
+        <record id="puesto_jefe" model="liderman.puesto">
+            <field name="name">Jefe de Seguridad</field>
+        </record>
+
+
+        <record id="pauta_4x4" model="liderman.pauta.turno">
+            <field name="name">4x4</field>
+        </record>
+
+        <record id="pauta_4x3" model="liderman.pauta.turno">
+            <field name="name">4x3</field>
+        </record>
+
+        <record id="pauta_5x2" model="liderman.pauta.turno">
+            <field name="name">5x2</field>
+        </record>
+
+        <record id="pauta_6x1" model="liderman.pauta.turno">
+            <field name="name">6x1</field>
+        </record>
+
+        <record id="pauta_6x2" model="liderman.pauta.turno">
+            <field name="name">6x2</field>
+        </record>
+
+        <record id="pauta_part-time" model="liderman.pauta.turno">
+            <field name="name">Part-Time</field>
+        </record>
+
+    </data>
+</odoo>

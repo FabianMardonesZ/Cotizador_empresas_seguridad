@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── MENÚ RAÍZ ─────────────────────────────────── -->
+    <menuitem id="menu_liderman_cotizador_root"
+              name="Cotizador Liderman"
+              sequence="50"
+              web_icon="liderman_cotizador,static/description/icon.png"/>
+
+    <!-- ─── COTIZACIONES ─────────────────────────────── -->
+    <menuitem id="menu_liderman_cotizaciones"
+              name="Cotizaciones"
+              parent="menu_liderman_cotizador_root"
+              sequence="10"/>
+
+    <menuitem id="menu_liderman_cotizaciones_list"
+              name="Ver Cotizaciones"
+              parent="menu_liderman_cotizaciones"
+              action="action_liderman_cotizacion"
+              sequence="10"/>
+
+    <!-- ─── CATÁLOGOS ─────────────────────────────────── -->
+    <menuitem id="menu_liderman_catalogos"
+              name="Catálogos"
+              parent="menu_liderman_cotizador_root"
+              sequence="50"/>
+
+    <menuitem id="menu_liderman_puestos"
+              name="Puestos de Seguridad"
+              parent="menu_liderman_catalogos"
+              action="action_liderman_puesto"
+              sequence="10"/>
+
+    <menuitem id="menu_liderman_pautas"
+              name="Pautas de Turno"
+              parent="menu_liderman_catalogos"
+              action="action_liderman_pauta"
+              sequence="20"/>
+
+    <!-- ─── MENU DENTRO DEL CRM ────────────────────────
+    -->
+    <menuitem id="menu_liderman_cotizaciones_en_crm"
+              name="Cotizaciones"
+              parent="crm.crm_menu_root"
+              action="action_liderman_cotizacion"
+              sequence="50"/>
+
+</odoo>

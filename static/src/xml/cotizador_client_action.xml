@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="liderman_cotizador.CotizadorClientAction">
+        <div class="o_liderman_cotizador_action">
+            <ControlPanel/>
+            <iframe
+                t-ref="iframe"
+                t-att-src="state.url"
+                class="o_liderman_cotizador_iframe"
+                frameborder="0"
+                allow="clipboard-read; clipboard-write"
+                />
+        </div>
+    </t>
+
+</templates>
